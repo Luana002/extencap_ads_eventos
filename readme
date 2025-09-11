@@ -1,0 +1,72 @@
+Agenda Colaborativa para Eventos Comunitários
+Este projeto é uma plataforma para que organizadores de eventos, como feiras, quermesses e pequenos comerciantes, possam gerenciar e divulgar suas atividades de forma colaborativa. A aplicação permite que usuários cadastrem, editem e visualizem eventos em um calendário compartilhado.
+
+🚀 Tecnologias Utilizadas
+O projeto foi construído utilizando as seguintes tecnologias:
+
+Backend: PHP (com FastCGI) e Node.js
+
+Banco de Dados: MySQL
+
+Mensageria: Kafka
+
+Cache: Redis
+
+Gerenciamento de Containers: Docker
+
+Controle de Versão: Git
+
+Metodologia: Scrum
+
+📦 Pré-requisitos
+Para rodar o projeto localmente, você precisa ter o Docker e o Docker Compose instalados em sua máquina.
+
+Docker
+
+Docker Compose
+
+⚙️ Instalação e Execução
+Siga os passos abaixo para configurar o ambiente e iniciar a aplicação.
+
+Clone este repositório:
+
+Bash
+
+git clone [URL_DO_REPOSITORIO]
+cd [NOME_DO_REPOSITORIO]
+Crie um arquivo .env com base no arquivo de exemplo .env.example. Este arquivo irá conter as variáveis de ambiente necessárias para a conexão com o banco de dados e outros serviços.
+
+Suba os containers da aplicação utilizando o Docker Compose:
+
+Bash
+
+docker-compose up -d
+Isso irá construir as imagens e iniciar os containers do backend (PHP/Node.js), MySQL, Redis e Kafka.
+
+Acesse a aplicação no seu navegador:
+
+Backend: http://localhost:[PORTA_DO_BACKEND]
+
+Frontend: http://localhost:[PORTA_DO_FRONTEND]
+
+📚 Estrutura do Projeto
+/backend-php: Contém a lógica de negócio principal, utilizando PHP para processar as requisições.
+
+/backend-node: Microsserviço para funcionalidades específicas, como processamento de notificações em tempo real.
+
+/frontend: Código da interface do usuário (UI) da aplicação.
+
+/docker-compose.yml: Define a arquitetura do ambiente, orquestrando todos os serviços (PHP, Node.js, MySQL, Redis, Kafka).
+
+🛠️ Contribuição
+Contribuições são bem-vindas! Se você encontrar um bug ou tiver uma ideia para uma nova funcionalidade, sinta-se à vontade para abrir uma issue ou um pull request.
+
+Faça um fork do projeto.
+
+Crie uma branch para sua funcionalidade (git checkout -b feature/NomeDaFuncionalidade).
+
+Faça o commit das suas alterações (git commit -m 'Adiciona nova funcionalidade').
+
+Faça o push para a branch (git push origin feature/NomeDaFuncionalidade).
+
+Abra um pull request.
