@@ -54,8 +54,6 @@ Frontend: http://localhost:3032
 
 /frontend: Código da interface do usuário (UI) da aplicação.
 
-/docker-compose.yml: Define a arquitetura do ambiente, orquestrando todos os serviços (PHP, Node.js, MySQL, Redis, Kafka).
-
 👥 Colaboradores
 [Carlos Junior Machado]
 [Renan Silva]
