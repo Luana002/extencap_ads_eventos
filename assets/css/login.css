@@ -1,65 +1,131 @@
+:root{
+  --accent: #FF6B00;
+  --accent-dark: #e65a00;
+  --bg: #faf7f2;
+  --muted: #555;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(16,24,32,0.08);
+  --input-border: rgba(255,107,0,0.18);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color: #222;
+}
+
+/* centraliza a área de login */
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* cartão de login */
 .login-container {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    text-align: center;
-    width: 350px;
-    margin-top: 80px;
-    margin-bottom: 200px;
+    background: #ffffff;
+    padding: 36px 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: left;
+    width: 380px;
+    max-width: calc(100% - 48px);
+    margin: 0;
+    border: 1px solid rgba(0,0,0,0.04);
 }
 
+/* título */
 .login-container h2 {
-    color: red;
+    color: var(--accent);
     font-size: 22px;
-    margin-bottom: 20px;
-    font-weight: 700;
+    margin-bottom: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
 }
 
+/* labels e inputs */
 .login-container label {
     display: block;
-    text-align: left;
-    font-size: 14px;
-    margin-bottom: 5px;
-    color: #333;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-weight: 600;
 }
 
 .login-container input {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 2px solid red;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--input-border);
     border-radius: 10px;
     font-size: 14px;
-    background: rgba(255, 0, 0, 0.1);
+    background: #fff;
+    transition: box-shadow .14s ease, border-color .14s ease;
 }
 
+.login-container input::placeholder{
+  color: rgba(0,0,0,0.28);
+}
+
+.login-container input:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(255,107,0,0.12);
+}
+
+/* botão */
 .login-container button {
     width: 100%;
     padding: 12px;
-    background: red;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+    color: #fff;
     border: none;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
     border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
     cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+    box-shadow: 0 8px 24px rgba(255,107,0,0.12);
 }
 
-.login-container button:hover {
-    background: darkred;
+.login-container button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(255,107,0,0.14);
 }
 
-.login-container p {
-    margin-top: 15px;
-    font-size: 12px;
+/* links e texto auxiliar */
+.login-container p{
+    margin-top:12px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
 }
 
-.container {
-    background: url('../assets/img/doacao-de-sangue.png') no-repeat center center/cover;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
+.login-container a{
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+.login-container a:hover{ text-decoration: underline; }
+
+/* mensagem de erro/feedback (opcional) */
+.feedback{
+  display:none;
+  margin-top:10px;
+  font-size:13px;
+  color:#c0392b;
+}
+
+/* ajuste para telas muito pequenas */
+@media (max-width:420px){
+  .login-container{ padding:20px; width:100%; }
+  .login-container h2{ font-size:20px; }
 }

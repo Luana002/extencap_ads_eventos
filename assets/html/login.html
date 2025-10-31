@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrar — Agenda de Eventos</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login-container" role="form" aria-labelledby="login-title">
+      <h2 id="login-title">Entrar</h2>
+
+      <form id="login-form" autocomplete="on">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="seu@exemplo.com">
+
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" required placeholder="••••••••">
+
+        <button type="submit">Entrar</button>
+
+        <p>Não tem conta? <a href="cadastro.html">Criar conta</a></p>
+      </form>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!--<script>
+    document.getElementById('login-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const email = this.email.value.trim();
+      const senha = this.password.value;
+      if (!email || !senha) return alert('Preencha todos os campos.');
+
+      try {
+        
+        const res = await fetch('/api/login/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, senha })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById('feedback').textContent = data.error || 'Erro no login';
+          document.getElementById('feedback').style.display = 'block';
+          return;
+        }
+
+        if (data.jwt) {
+          localStorage.setItem('token', data.jwt);
+          localStorage.setItem('userId', data.id_usr || '');
+          window.location.href = 'events.html';
+        } else {
+          document.getElementById('feedback').textContent = typeof data === 'string' ? data : 'Credenciais inválidas';
+          document.getElementById('feedback').style.display = 'block';
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('feedback').textContent = 'Erro de conexão.';
+        document.getElementById('feedback').style.display = 'block';
+      }
+    });
+  </script>-->
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contato — Agenda de Eventos</title>
+  <style>
+    :root{--maxw:900px;--gap:16px;--radius:10px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:#f7f7f7;color:#111}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:28px 18px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    a.brand{font-weight:700;text-decoration:none;color:inherit}
+    nav a{margin-left:12px;text-decoration:none;color:#666;font-weight:600}
+    .card{background:#fff;padding:20px;border-radius:var(--radius);box-shadow:0 8px 22px rgba(12,18,26,0.04);border:1px solid rgba(0,0,0,0.04)}
+    form{display:grid;gap:12px}
+    label{font-size:0.9rem;color:#333}
+    input[type="text"],input[type="email"],textarea{
+      width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,0.08);border-radius:8px;font-size:1rem;background:transparent;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px}
+    button{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);background:transparent;font-weight:700;cursor:pointer}
+    .info{margin-top:12px;font-size:0.95rem;color:#555}
+    @media(max-width:640px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../index.html">Agenda de Eventos</a>
+      <nav>
+        <a href="events.html">Eventos</a>
+        <a href="noticias.html">Notícias</a>
+      </nav>
+    </header>
+
+    <main class="card" aria-labelledby="contato-title">
+      <h1 id="contato-title" style="margin:0 0 8px;font-size:1.25rem">Fale conosco</h1>
+      <p style="margin:0 0 16px;color:#666">Tem uma dúvida, sugestão ou quer divulgar um evento? Envie uma mensagem — responderemos em breve.</p>
+
+      <form id="contact-form" action="#" method="post" novalidate>
+        <div class="row">
+          <div>
+            <label for="name">Nome</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="subject">Assunto</label>
+          <input id="subject" name="subject" type="text" />
+        </div>
+
+        <div>
+          <label for="message">Mensagem</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Enviar</button>
+          <a href="events.html" style="align-self:center;text-decoration:none;color:#666">Voltar aos eventos</a>
+        </div>
+
+        <p class="info">Também pode nos contatar por email: <a href="mailto:contato@seusite.com">contato@seusite.com</a></p>
+      </form>
+
+      <div id="feedback" style="margin-top:12px;color:green;display:none">Mensagem enviada. Obrigado.</div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+     
+      try {
+        // const payload = { name: e.target.name.value, email: e.target.email.value, subject: e.target.subject.value, message: e.target.message.value };
+        // await fetch('/api/contato', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        document.getElementById('feedback').style.display = 'block';
+        e.target.reset();
+      } catch (err) {
+        alert('Erro ao enviar. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

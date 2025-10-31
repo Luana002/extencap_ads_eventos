@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Eventos</title>
+    <link rel="stylesheet" href="../css/events.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <img src="logo.png" alt="Agenda de Eventos">
+        </div>
+
+        <div class="search-bar">
+            <input type="search" placeholder="Busque por evento, local ou palavra-chave" aria-label="Campo de pesquisa">
+            <button class="btn btn-primary">Pesquisar</button>
+        </div>
+
+       <div class="user-buttons">
+        <button class="btn btn-outline" id="btn-login">Entrar</button>
+        <button class="btn btn-primary" id="btn-cadastro">Criar conta</button>
+        </div>
+
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="../../index.html">Início</a></li>
+            <li><a href="noticias.html">Agenda do dia</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="contato.html">Contatos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <section class="filter-section">
+                <h3>Filtros</h3>
+
+                <div class="filter-group">
+                    <h4>Localização</h4>
+
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Selecione o estado</option>
+                        <option value="ac">Acre</option>
+                        <option value="al">Alagoas</option>
+                        <option value="ap">Amapá</option>
+                        <option value="am">Amazonas</option>
+                        <option value="ba">Bahia</option>
+                        <option value="ce">Ceará</option>
+                        <option value="df">Distrito Federal</option>
+                        <option value="es">Espírito Santo</option>
+                        <option value="go">Goiás</option>
+                        <option value="ma">Maranhão</option>
+                        <option value="mt">Mato Grosso</option>
+                        <option value="ms">Mato Grosso do Sul</option>
+                        <option value="mg">Minas Gerais</option>
+                        <option value="pa">Pará</option>
+                        <option value="pb">Paraíba</option>
+                        <option value="pr">Paraná</option>
+                        <option value="pe">Pernambuco</option>
+                        <option value="pi">Piauí</option>
+                        <option value="rj">Rio de Janeiro</option>
+                        <option value="rn">Rio Grande do Norte</option>
+                        <option value="rs">Rio Grande do Sul</option>
+                        <option value="ro">Rondônia</option>
+                        <option value="rr">Roraima</option>
+                        <option value="sc">Santa Catarina</option>
+                        <option value="sp">São Paulo</option>
+                        <option value="se">Sergipe</option>
+                        <option value="to">Tocantins</option>
+                    </select>
+
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade" placeholder="Digite a cidade">
+                </div>
+
+                <div class="filter-group">
+                <h4>Categorias</h4>
+
+                <input type="checkbox" id="saude" name="categoria" value="saude">
+                <label for="saude">Saúde</label><br>
+
+                <input type="checkbox" id="educacao" name="categoria" value="educacao">
+                <label for="educacao">Educação</label><br>
+
+                <input type="checkbox" id="cultura" name="categoria" value="cultura">
+                <label for="cultura">Cultura</label><br>
+
+                <input type="checkbox" id="esporte" name="categoria" value="esporte">
+                <label for="esporte">Esporte</label><br>
+
+                <input type="checkbox" id="entretenimento" name="categoria" value="entretenimento">
+                <label for="entretenimento">Entretenimento</label><br>
+
+                <input type="checkbox" id="meioambiente" name="categoria" value="meioambiente">
+                <label for="meioambiente">Meio Ambiente</label><br>
+
+                <input type="checkbox" id="solidariedade" name="categoria" value="solidariedade">
+                <label for="solidariedade">Solidariedade</label><br>
+
+                <input type="checkbox" id="negocios" name="categoria" value="negocios">
+                <label for="negocios">Negócios Locais</label>
+                </div>
+
+
+                <div class="filter-group">
+                    <h4>Preço</h4>
+                    <input type="radio" name="price" id="free" value="gratis">
+                    <label for="free">Gratuito</label><br>
+
+                    <input type="radio" name="price" id="paid" value="pago">
+                    <label for="paid">Pago</label>
+                </div>
+
+                <div class="filter-group">
+                    <button id="apply_filter" class="btn btn-primary">Aplicar filtros</button>
+                </div>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <h2>Resultados</h2>
+            <div class="cards" id="event-results"></div>
+        </main>
+        <!--<main class="main-content">
+            <h2>Resultados</h2>
+
+            <div class="cards" id="event-results">
+                <div class="card">
+                    <h3>Festival de Música</h3>
+                        <p>Local: São Paulo - SP</p>
+                        <p>Data: 10 de novembro</p>
+                    </div>
+                    <div class="card">
+                        <h3>Feira de Tecnologia</h3>
+                        <p>Local: Belo Horizonte - MG</p>
+                        <p>Data: 15 de novembro</p>
+                    </div>
+                    <div class="card">
+                        <h3>Mostra de Cinema</h3>
+                        <p>Local: Curitiba - PR</p>
+                        <p>Data: 18 de novembro</p>
+                    </div>
+                    <div class="card">
+                        <h3>Evento Gastronômico</h3>
+                        <p>Local: Salvador - BA</p>
+                        <p>Data: 22 de novembro</p>
+                    </div>
+                </div>
+            </div>
+        </main>-->
+    </div>
+
+    <!--<footer class="footer">
+        <p>&copy; 2025 Agenda de Eventos — Todos os direitos reservados.</p>
+    </footer>-->
+<script>
+        document.getElementById('btn-login').addEventListener('click', () => {
+            window.location.href = 'login.html';
+        });
+
+        document.getElementById('btn-cadastro').addEventListener('click', () => {
+            window.location.href = 'cadastro.html';
+        });
+</script>
+<script>
+  (function(){
+    const input = () => document.querySelector('.search-bar input[type="search"]');
+    const btn = () => document.querySelector('.search-bar .btn');
+    const resultsEl = () => document.getElementById('event-results');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const b = btn();
+      if (!b) return;
+      b.addEventListener('click', async () => {
+        const q = (input().value || '').trim();
+        if (!q) return;
+
+        const url = '/api/evento/lista_eventos_por_data'; 
+        const token = localStorage.getItem('token');
+
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+            },
+            body: JSON.stringify({ data: q })
+          });
+
+          if (!res.ok) {
+            console.error('Erro na busca', res.status);
+            resultsEl().innerHTML = '<p>Erro ao buscar eventos.</p>';
+            return;
+          }
+
+          const items = await res.json();
+          resultsEl().innerHTML = (items && items.length)
+            ? items.map(ev => `
+                <div class="card">
+                  <h3>${ev.titulo}</h3>
+                  <p>${ev.local || ''}</p>
+                  <p>${ev.data_inicio || ''}</p>
+                </div>`).join('')
+            : '<p>Nenhum evento encontrado.</p>';
+        } catch (err) {
+          console.error(err);
+          resultsEl().innerHTML = '<p>Erro de conexão.</p>';
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

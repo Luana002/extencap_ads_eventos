@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Notícias — Agenda de Eventos</title>
+    <link rel="stylesheet" href="../css/noticias.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="../index.html">Agenda de Eventos</a>
+        </div>
+        <nav class="top-nav">
+            <a href="events.html">Eventos</a>
+            <a href="noticias.html" aria-current="page">Notícias</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="news-hero">
+            <h1>Últimas Notícias</h1>
+            <p class="lead">Fique por dentro das novidades relacionadas aos nossos eventos.</p>
+        </section>
+
+        <section id="news-list" class="news-list">
+            <article class="news-card">
+                <h2 class="news-title">Título de notícia exemplo</h2>
+                <time datetime="2025-10-31" class="news-date">31 out 2025</time>
+                <p class="news-excerpt">Resumo curto da notícia para dar uma ideia do conteúdo. Clique para ler mais.</p>
+                <a class="read-more" href="#">Ler mais</a>
+            </article>
+
+            <article class="news-card">
+                <h2 class="news-title">Outra notícia importante</h2>
+                <time datetime="2025-10-30" class="news-date">30 out 2025</time>
+                <p class="news-excerpt">Resumo curto da notícia. Use o seu backend para popular essa lista.</p>
+                <a class="read-more" href="#">Ler mais</a>
+            </article>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação de notícias">
+            <button class="prev" disabled>Anterior</button>
+            <button class="next">Próxima</button>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Agenda de Eventos</p>
+    </footer>
+
+    <!-- script opcional para popular dinamicamente via API -->
+    <script>
+      // document.addEventListener('DOMContentLoaded', async () => { ... })
+    </script>
+</body>
+</html>
